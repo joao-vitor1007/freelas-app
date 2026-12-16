@@ -1,59 +1,104 @@
-# FreelasApp
+# Freelas App
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.19.
+Aplicação Angular para conectar restaurantes a freelancers. O restaurante publica vagas e o freelancer se candidata.
 
-## Development server
+## 🚀 Características
 
-To start a local development server, run:
+- Tela de login com entrada como freelancer ou restaurante
+- Recuperação de senha
+- Formulários reativos com validação
+- Interface moderna com Tailwind CSS V4
+- Componentes standalone (sem NgModules)
 
-```bash
-ng serve
-```
+> O projeto está no início: hoje só a tela de login existe. Cadastro, dashboards e a integração com a API ainda serão criados.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## 📋 Pré-requisitos
 
-## Code scaffolding
+- Node.js (v20.19 ou superior)
+- Angular CLI v21.2.19
+- NPM v11.5.2
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## 🛠️ Instalação
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+1. Clone o repositório
+2. Instale as dependências:
 
 ```bash
-ng build
+npm install
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## 🏃‍♂️ Executando o Projeto
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Para iniciar o servidor de desenvolvimento:
 
 ```bash
-ng test
+npm start
 ```
 
-## Running end-to-end tests
+O aplicativo estará disponível em `http://localhost:4200`. O backend é o repositório [freelas-api](https://github.com/SilasBrattiBatista/freelas-api). Ainda não há configuração de proxy nem chamadas à API.
 
-For end-to-end (e2e) testing, run:
+## 📁 Estrutura do Projeto
+
+```
+src/
+├── app/
+│   ├── login/              # Página de login
+│   │   ├── login.ts/       # Formulários, validação e navegação
+│   │   └── login.html/     # Renderização da tela (classes Tailwind)
+│   ├── app.ts/             # Componente raiz (apenas o router-outlet)
+│   ├── app.config.ts/      # Providers globais da aplicação
+│   └── app.routes.ts/      # Rotas da aplicação
+├── index.html
+├── main.ts
+└── styles.css              # Import do Tailwind CSS
+```
+
+## 🔧 Scripts Disponíveis
+
+- `npm start` - Inicia o servidor de desenvolvimento
+- `npm run build` - Compila o projeto para produção
+- `npm test` - Executa os testes unitários
+- `npm run watch` - Compila em modo watch
+
+## 🎨 UI Components
+
+O projeto utiliza:
+
+- Tailwind CSS V4 para estilização
+- Reactive Forms para os formulários
+
+As cores, a tipografia e os componentes estão descritos em [design.md](design.md).
+
+## 🔍 Convenções do Projeto
+
+- Componentes standalone, uma pasta por tela
+- Nomes, textos e mensagens em português
+- Arquivos em kebab-case
+- Formatação pelo Prettier (largura 100, aspas simples)
+- Commits em português, no particípio (ex.: `Criado tela de login`)
+
+O guia completo para quem altera o código está em [AGENTS.md](AGENTS.md).
+
+## 🧪 Testes
+
+Execute os testes unitários (Vitest) com:
 
 ```bash
-ng e2e
+npm test
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## 📦 Build
 
-## Additional Resources
+Para gerar uma build de produção:
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+```bash
+npm run build
+```
+
+Os arquivos serão gerados no diretório `dist/`.
+
+## 📚 Recursos Adicionais
+
+- [Documentação Angular](https://angular.dev)
+- [Tailwind V4](https://tailwindcss.com/)
+- [Vitest](https://vitest.dev/)
