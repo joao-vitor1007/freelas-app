@@ -33,7 +33,7 @@ Comandos principais:
 | Testes | `npm test` |
 
 O **build é a verificação mínima**: pega erro de template que o `ng serve` deixa passar. O
-repositório fica no GitHub (`joao-vitor1007/freelas-app`), e a branch principal é `master`.
+repositório fica no GitHub (`joao-vitor1007/freelas-app`), e a branch principal é `main`.
 Entregas são **pull requests** para ela. Não há CI configurado.
 
 ## Intenção
@@ -223,9 +223,9 @@ linhas que alterou.
 ## Commits e branches
 
 1. **Mensagem em português, no particípio**, dizendo o que mudou (`Criado tela de login`).
-2. **Branch a partir de `master`**: `feat/<descricao_em_snake_case>`, `fix/<descricao>` ou
+2. **Branch a partir de `main`**: `feat/<descricao_em_snake_case>`, `fix/<descricao>` ou
    `docs/<descricao>`.
-3. **Nunca faça commit direto em `master`** nem force push.
+3. **Nunca faça commit direto em `main`** nem force push.
 4. **Não versione** `dist/`, `node_modules/`, `.angular/` nem arquivo com credencial.
 
 ## Evolução deste documento
