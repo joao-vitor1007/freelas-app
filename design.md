@@ -31,13 +31,20 @@ tema e atualize este arquivo.
 | Texto de apoio | `#71717A` | `text-[#71717A]` | Subtítulos e descrições |
 | Borda | `#E4E4E7` | `border-[#E4E4E7]` | Campos de formulário |
 | Fundo de sucesso | `#DCFCE7` | `bg-[#DCFCE7]` | Quadro do ícone de confirmação |
+| Sucesso: borda | `#BBF7D0` | `border-[#BBF7D0]` | Aviso de sucesso |
+| Sucesso: texto | `#15803D` | `text-[#15803D]` | Aviso de sucesso (ex.: "Conta criada!") |
+| Erro: fundo | `#FEE2E2` | `bg-[#FEE2E2]` | Aviso de erro acima das ações |
+| Erro: borda | `#FECACA` | `border-[#FECACA]` | Aviso de erro |
+| Erro: texto | `#B91C1C` | `text-[#B91C1C]` | Aviso de erro e mensagem de validação sob o campo |
 | Superfície | branco | `bg-white` | Fundo da página |
 
 Sobre o painel escuro, o texto é `text-white` (títulos e números) e `text-gray-400` /
 `text-gray-500` (apoio e legendas).
 
-Verde marca **ação e confirmação**. Não use verde como decoração. Erro e alerta ainda não têm
-cor definida: ao criá-los, defina o trio (fundo, borda, texto) aqui antes de usar.
+Verde marca **ação e confirmação**. Não use verde como decoração. Erro usa o trio
+vermelho acima: aviso da tela com `role="alert"`, `rounded-xl`, `px-4 py-3` e `text-sm`; validação
+de campo só com o texto (`mt-1.5 text-sm`). Alerta ainda não tem cor definida: ao criá-lo, defina
+o trio (fundo, borda, texto) aqui antes de usar.
 
 ## Tipografia
 
@@ -120,6 +127,24 @@ seguido do nome "Freelas" em `text-xl font-semibold`.
 Número em `text-3xl font-bold` branco e legenda em `text-sm text-gray-500`, em linha com
 `gap-8`. Hoje usa **valores de exemplo** (2.400+, 850+, 98%): troque por dados reais antes de
 publicar.
+
+### Seletor de perfil
+
+Dois botões lado a lado (`grid grid-cols-2 gap-3`), cada um com `px-4 py-3 rounded-xl border
+text-sm font-semibold`. Selecionado: `border-[#22C55E] bg-[#DCFCE7]` com texto `#0F0F0F`; os
+demais: `border-[#E4E4E7]` com texto `#71717A`. Leva `aria-pressed` e fica dentro de um
+`role="group"` com `aria-label`. Usado na tela de criar conta ("Sou freelancer" / "Sou
+restaurante").
+
+### Lista de seleção
+
+`<select>` com as mesmas classes do campo de texto mais `bg-white`, rótulo acima e a primeira opção
+"Selecione" desabilitada. Usada em "Função" e "Tipo de restaurante" na tela de criar conta.
+
+### Aviso de sucesso
+
+Mesmo formato do aviso de erro, com `bg-[#DCFCE7]`, `border-[#BBF7D0]` e `text-[#15803D]`, e
+`role="status"`. Aparece acima dos campos do login depois de criar a conta.
 
 ### Confirmação
 
