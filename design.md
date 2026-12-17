@@ -141,6 +141,34 @@ restaurante").
 `<select>` com as mesmas classes do campo de texto mais `bg-white`, rótulo acima e a primeira opção
 "Selecione" desabilitada. Usada em "Função" e "Tipo de restaurante" na tela de criar conta.
 
+### Menu lateral
+
+Usado nas telas logadas (`Shell`). A partir de `lg`, coluna de `w-64` à esquerda com marca no
+topo, itens no meio e usuário (inicial em círculo `#22C55E`, nome e perfil) com "Sair" embaixo,
+separados por borda `#E4E4E7`. Abaixo de `lg`, vira uma faixa no topo com os itens em linha
+rolável. Item: `px-4 py-3 rounded-xl text-sm font-medium`, com ícone SVG de 18px. Ativo:
+`bg-[#22C55E] text-white` e `aria-current="page"`; os demais: `text-[#71717A]`, e no hover fundo
+`#DCFCE7`.
+
+### Chip de seleção
+
+Botão `px-4 py-2 rounded-xl border text-sm font-semibold` para escolher uma opção entre poucas
+(cargo, em "Criar Freela"), em `flex flex-wrap gap-2`. Mesmas cores do seletor de perfil
+(selecionado `border-[#22C55E] bg-[#DCFCE7]`), `aria-pressed` e grupo com `role="group"` e
+`aria-labelledby`.
+
+### Cartão de freela
+
+`rounded-2xl border border-[#E4E4E7] bg-white p-5`. Cargo em `text-lg font-bold`, valor em
+`font-bold text-[#22C55E]` à direita, e as demais linhas em `text-sm` (`#0F0F0F` para o que
+identifica, `#71717A` para apoio).
+
+### Prévia da vaga
+
+Quadro `rounded-xl border border-[#E4E4E7] p-4` no fim do formulário de "Criar Freela": título
+em caixa alta pequena (`text-xs`), inicial do restaurante em círculo verde, resumo em uma linha e
+valor em verde à direita.
+
 ### Aviso de sucesso
 
 Mesmo formato do aviso de erro, com `bg-[#DCFCE7]`, `border-[#BBF7D0]` e `text-[#15803D]`, e

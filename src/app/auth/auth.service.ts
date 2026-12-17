@@ -8,6 +8,7 @@ import {
   CadastroRestauranteRequest,
   LoginRequest,
   LoginResponse,
+  Perfil,
   UsuarioResponse,
 } from './auth.types';
 
@@ -38,6 +39,14 @@ export class AuthService {
 
   consultarToken(): string | null {
     return this.consultarSessao()?.token ?? null;
+  }
+
+  consultarPerfil(): Perfil | null {
+    return this.consultarSessao()?.perfil ?? null;
+  }
+
+  consultarNome(): string | null {
+    return this.consultarSessao()?.nome ?? null;
   }
 
   estaAutenticado(): boolean {

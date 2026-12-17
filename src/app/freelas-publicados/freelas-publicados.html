@@ -1,0 +1,30 @@
+<div class="mx-auto max-w-2xl">
+  <h1 class="text-3xl font-bold text-[#0F0F0F]">Freelas publicados</h1>
+  <p class="text-[#71717A]">Acompanhe as vagas que você publicou</p>
+
+  <div class="mt-8 space-y-4">
+    @if (carregando()) {
+      <p role="status" class="text-sm text-[#71717A]">Carregando freelas...</p>
+    } @else if (erroConsulta()) {
+      <div
+        role="alert"
+        class="rounded-xl border border-[#FECACA] bg-[#FEE2E2] px-4 py-3 text-sm text-[#B91C1C]"
+      >
+        {{ erroConsulta() }}
+        <button
+          type="button"
+          (click)="consultarFreelas()"
+          class="ml-1 font-medium underline focus:outline-none focus:ring-2 focus:ring-[#22C55E]"
+        >
+          Tentar novamente
+        </button>
+      </div>
+    } @else if (freelas().length === 0) {
+      <p class="text-sm text-[#71717A]">Você ainda não publicou nenhum freela.</p>
+    } @else {
+      @for (freela of freelas(); track freela.id) {
+        <app-freela-card [freela]="freela" [mostrarRestaurante]="false" />
+      }
+    }
+  </div>
+</div>

@@ -1,0 +1,98 @@
+<div class="min-h-screen bg-white lg:flex">
+  <!-- Menu -->
+  <aside
+    class="border-b border-[#E4E4E7] lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-64 lg:shrink-0 lg:flex-col lg:border-b-0 lg:border-r"
+  >
+    <div class="flex items-center justify-between px-6 py-4 lg:py-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#22C55E]">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path
+              d="M9 2L11.5 7H16.5L12.5 10.5L14 16L9 13L4 16L5.5 10.5L1.5 7H6.5L9 2Z"
+              fill="white"
+            />
+          </svg>
+        </div>
+        <span class="text-xl font-semibold text-[#0F0F0F]">Freelas</span>
+      </div>
+
+      <button
+        type="button"
+        (click)="sair()"
+        class="text-sm text-[#71717A] hover:text-[#0F0F0F] focus:outline-none focus:ring-2 focus:ring-[#22C55E] lg:hidden"
+      >
+        Sair
+      </button>
+    </div>
+
+    <nav
+      aria-label="Menu principal"
+      class="flex gap-2 overflow-x-auto px-4 pb-3 lg:flex-1 lg:flex-col lg:overflow-visible lg:pb-0"
+    >
+      @for (item of itensDoMenu; track item.rota) {
+        <a
+          [routerLink]="item.rota"
+          routerLinkActive
+          #rotaAtiva="routerLinkActive"
+          [attr.aria-current]="rotaAtiva.isActive ? 'page' : null"
+          [class]="
+            rotaAtiva.isActive
+              ? 'bg-[#22C55E] text-white'
+              : 'text-[#71717A] hover:bg-[#DCFCE7] hover:text-[#0F0F0F]'
+          "
+          class="flex shrink-0 items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#22C55E]"
+        >
+          @if (item.icone === 'adicionar') {
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="7.5" stroke="currentColor" stroke-width="1.5" />
+              <path d="M9 5.5V12.5M5.5 9H12.5" stroke="currentColor" stroke-width="1.5" />
+            </svg>
+          } @else {
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <rect
+                x="2.5"
+                y="2.5"
+                width="13"
+                height="13"
+                rx="2"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+              <path
+                d="M5.5 7H12.5M5.5 10H12.5M5.5 13H9.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+            </svg>
+          }
+          {{ item.rotulo }}
+        </a>
+      }
+    </nav>
+
+    <div class="hidden items-center gap-3 border-t border-[#E4E4E7] px-6 py-4 lg:flex">
+      <div
+        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#22C55E] font-semibold text-white"
+        aria-hidden="true"
+      >
+        {{ inicialDoUsuario() }}
+      </div>
+      <div class="min-w-0 flex-1">
+        <p class="truncate text-sm font-semibold text-[#0F0F0F]">{{ nomeDoUsuario }}</p>
+        <p class="text-xs text-[#71717A]">{{ rotuloDoPerfil }}</p>
+      </div>
+      <button
+        type="button"
+        (click)="sair()"
+        class="text-sm text-[#71717A] hover:text-[#0F0F0F] focus:outline-none focus:ring-2 focus:ring-[#22C55E]"
+      >
+        Sair
+      </button>
+    </div>
+  </aside>
+
+  <!-- Conteúdo -->
+  <main class="flex-1 p-6 lg:p-12">
+    <router-outlet></router-outlet>
+  </main>
+</div>

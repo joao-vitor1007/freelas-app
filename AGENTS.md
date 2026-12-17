@@ -80,6 +80,13 @@ Estrutura atual em `src/app`:
 | [app.config.ts](src/app/app.config.ts) | `ApplicationConfig`: providers globais (`provideRouter`, `provideBrowserGlobalErrorListeners`) |
 | [app.routes.ts](src/app/app.routes.ts) | Rotas da aplicação |
 | `login/` | Tela de login: `login.ts` e `login.html`, sem CSS próprio |
+| `shell/` | Moldura das telas logadas: menu lateral por perfil e `<router-outlet>` |
+| `criar-freela/` | Restaurante: formulário para publicar um freela (`POST /freelas`) |
+| `freelas-publicados/` | Restaurante: freelas que ele publicou (`GET /freelas/publicados`) |
+| `freelas/` | Freelancer: freelas disponíveis (`GET /freelas`) |
+| `freela-card/` | Cartão de um freela, usado pelas duas listas |
+| `freela/` | `freela.service.ts`, `freela.types.ts`, rótulos e formatação do recurso |
+| `auth/perfil.guard.ts` | Guard que barra a rota quando o perfil da sessão não é o esperado |
 
 1. **Uma pasta por tela**, em kebab-case, com o componente e o template
    (`login/login.ts`, `login/login.html`). Tela nova entra em `src/app/<tela>/`.
@@ -102,10 +109,10 @@ Estrutura atual em `src/app`:
 
 ### Rotas e perfis
 
-O app tem dois perfis: **freelancer** e **restaurante**. O login hoje navega para
-`/freelancer-dashboard`, `/restaurant-dashboard` e `/signup`, que **ainda não existem** em
-`app.routes.ts`: navegar para elas cai numa rota sem tela. Crie a rota junto com a tela que
-usa o destino.
+O app tem dois perfis: **freelancer** e **restaurante**. O login navega para
+`/restaurante/criar-freela` e `/freelancer/freelas`, protegidas por `perfilGuard`, e as telas
+de cada perfil ficam dentro do `Shell` (menu lateral). Crie a rota junto com a tela que usa o
+destino.
 
 1. **Rota protegida** por um guard funcional (`CanActivateFn`) quando houver sessão; o guard
    confere o perfil e redireciona para `/login`.

@@ -12,8 +12,8 @@ import { AuthService } from '../auth/auth.service';
 import { Perfil } from '../auth/auth.types';
 
 const DESTINO_POR_PERFIL: Record<Perfil, string> = {
-  FREELANCER: '/freelancer-dashboard',
-  RESTAURANTE: '/restaurant-dashboard',
+  FREELANCER: '/freelancer/freelas',
+  RESTAURANTE: '/restaurante/criar-freela',
 };
 
 @Component({

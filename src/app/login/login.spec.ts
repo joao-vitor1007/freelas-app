@@ -61,7 +61,7 @@ describe('Login', () => {
       perfil: 'RESTAURANTE',
     });
 
-    expect(router.navigate).toHaveBeenCalledWith(['/restaurant-dashboard']);
+    expect(router.navigate).toHaveBeenCalledWith(['/restaurante/criar-freela']);
     expect(component.carregando()).toBe(false);
   });
 
