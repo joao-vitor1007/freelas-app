@@ -10,7 +10,7 @@ Aplicação Angular para conectar restaurantes a freelancers. O restaurante publ
 - Interface moderna com Tailwind CSS V4
 - Componentes standalone (sem NgModules)
 
-> O projeto está no início: hoje só a tela de login existe. Cadastro, dashboards e a integração com a API ainda serão criados.
+> O projeto está no início: hoje existem as telas de login e de criar conta, ligadas à API (`POST /auth/login` e `POST /auth/cadastro/freelancer` e `/restaurante`). Os dashboards ainda serão criados.
 
 ## 📋 Pré-requisitos
 
@@ -35,7 +35,7 @@ Para iniciar o servidor de desenvolvimento:
 npm start
 ```
 
-O aplicativo estará disponível em `http://localhost:4200`. O backend é o repositório [freelas-api](https://github.com/SilasBrattiBatista/freelas-api). Ainda não há configuração de proxy nem chamadas à API.
+O aplicativo estará disponível em `http://localhost:4200`. O backend é o repositório [freelas-api](https://github.com/SilasBrattiBatista/freelas-api). O endereço da API fica em `src/environments/environment.ts` (`http://localhost:8080`). Para entrar, a API precisa estar no ar, e `http://localhost:4200` é a única origem liberada no CORS dela.
 
 ## 📁 Estrutura do Projeto
 
@@ -45,9 +45,15 @@ src/
 │   ├── login/              # Página de login
 │   │   ├── login.ts/       # Formulários, validação e navegação
 │   │   └── login.html/     # Renderização da tela (classes Tailwind)
+│   ├── cadastro/           # Página de criar conta (freelancer ou restaurante)
+│   ├── auth/               # Sessão e chamadas de login e cadastro
+│   │   ├── auth.service.ts/      # Login, token no localStorage e logout
+│   │   ├── auth.interceptor.ts/  # Envia o Authorization: Bearer para a API
+│   │   └── auth.types.ts/        # Tipagens do login
 │   ├── app.ts/             # Componente raiz (apenas o router-outlet)
 │   ├── app.config.ts/      # Providers globais da aplicação
 │   └── app.routes.ts/      # Rotas da aplicação
+├── environments/           # Endereço da API
 ├── index.html
 ├── main.ts
 └── styles.css              # Import do Tailwind CSS
